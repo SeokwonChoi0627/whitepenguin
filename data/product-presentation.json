@@ -676,5 +676,27 @@
     "name": "커버천 원형 S2",
     "size": "13×6cm",
     "image": "/thumbnails/반느통커버천.png"
+  },
+  "07084": {
+    "order": 76.5,
+    "image": "/thumbnails/반느통커버천.png"
+  },
+  "07085": {
+    "order": 77.5,
+    "image": "/thumbnails/반느통커버천.png"
+  },
+  "07083": {
+    "order": 81.5,
+    "image": "/thumbnails/반느통커버천.png"
+  },
+  "07068": {
+    "order": 92.1,
+    "image": "/thumbnails/베이킹면보.png",
+    "id": "WP50031"
+  },
+  "07069": {
+    "order": 92.2,
+    "image": "/thumbnails/베이킹면보.png",
+    "id": "WP50032"
   }
 }
