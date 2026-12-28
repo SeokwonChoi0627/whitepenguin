@@ -23,6 +23,9 @@ interface FormState {
   overrides: Record<string, string>
 }
 
+const PRODUCT_IDS = new Set(PRODUCTS.map((p) => p.id))
+
+// 삭제된 상품 id 는 화면에 보이지 않아 직접 해제할 수 없고, 그대로 보내면 저장이 거부되므로 여기서 걷어낸다.
 function toForm(link: VipLink | null): FormState {
   return {
     label: link?.label ?? '',
@@ -35,9 +38,11 @@ function toForm(link: VipLink | null): FormState {
     address: link?.address ?? '',
     business_number: link?.business_number ?? '',
     allProducts: !link || link.product_ids === null,
-    selected: new Set(link?.product_ids ?? PRODUCTS.map((p) => p.id)),
+    selected: new Set(link?.product_ids?.filter((id) => PRODUCT_IDS.has(id)) ?? PRODUCT_IDS),
     overrides: Object.fromEntries(
-      Object.entries(link?.price_overrides ?? {}).map(([id, price]) => [id, String(price)])
+      Object.entries(link?.price_overrides ?? {})
+        .filter(([id]) => PRODUCT_IDS.has(id))
+        .map(([id, price]) => [id, String(price)])
     ),
   }
 }
