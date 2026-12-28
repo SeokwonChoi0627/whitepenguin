@@ -61,7 +61,6 @@ export const PRODUCTS: Product[] = [
   { id: 'WP48414', name: '사각큐브식빵틀', category: 'baking-mold', size: '26×17.5cm', holes: '6구', holeSize: '가로/세로6.5×6.5cm', code: '06460', priceVatIncluded: 22000, image: '/thumbnails/사각식빵틀 6구.jpg' },
   { id: 'WP48416', name: '휘낭시에틀 8구', category: 'baking-mold', size: '30×22cm', holes: '8구', holeSize: '8×4×2.3cm', code: '06742', priceVatIncluded: 13000, image: '/thumbnails/휘낭시에틀8구.jpg' },
   { id: 'WP48410', name: '식빵틀', category: 'baking-mold', size: '30×19.9cm', holes: '8구', holeSize: '가로/세로5.5×2.2cm', code: '06130', priceVatIncluded: 15000, image: '/thumbnails/미니식빵틀8구.jpg' },
-  { id: 'WP48411', name: '도토리빵틀', category: 'baking-mold', size: '26.5×17.5cm', holes: '6구', holeSize: '7×5.5×2.8cm', code: '06131', priceVatIncluded: 12950, image: '/thumbnails/도토리틀 6구.jpg' },
   { id: 'WP48408', name: '초미니타르트틀', category: 'baking-mold', size: '26.5×18.5cm', holes: '12구', holeSize: '가로/세로4×1.8cm', code: '06912', priceVatIncluded: 16950, image: '/thumbnails/초미니타르트틀_1.jpg' },
   { id: 'WP48409', name: '초미니타르트 키트', category: 'baking-mold', size: '10×4.5cm', holes: '3P', code: '06913', priceVatIncluded: 5950, image: '/thumbnails/초미니타르트키트.jpg' },
   { id: 'WP48473', name: '레몬틀', category: 'baking-mold', size: '26.5×19.5cm', holes: '6구', holeSize: '6.1×3cm', code: '03263', priceVatIncluded: 10950, image: '/thumbnails/레몬틀.jpg' },
@@ -73,7 +72,6 @@ export const PRODUCTS: Product[] = [
   { id: 'WP07124', name: '아보카도모양틀 6구', category: 'baking-mold', size: '26.6×18cm', holes: '6구', holeSize: '5×4cm', code: '07124', barcode: 'WP48423', priceVatIncluded: 12950, image: '/thumbnails/아보카도모양틀6구.jpg' },
   { id: 'WP07125', name: '미니풀먼식빵틀 1구', category: 'baking-mold', size: '10×10.5×11.5cm', holes: '1구', code: '07125', barcode: 'WP48424', priceVatIncluded: 9800, image: '/thumbnails/미니풀먼식빵틀1구.jpg' },
   { id: 'WP07116', name: '미니타르트틀 1구', category: 'baking-mold', size: '원형 10cm', holes: '1구', holeSize: '10×4cm', code: '07116', barcode: 'WP48419', priceVatIncluded: 4950, image: '/thumbnails/미니타르트틀1구.jpg' },
-  { id: 'WP03259', name: '깊은휘낭시에틀8구', category: 'baking-mold', holes: '8구', code: '03259', priceVatIncluded: 9950, image: '/thumbnails/휘낭시에틀8구.jpg' },
   // ── 쿠키틀 ──
   { id: 'WP30001', name: '쿠키틀 동물모양', category: 'cookie-cutter', holes: '4P', code: '04511', priceVatIncluded: 11950, image: '/thumbnails/동물모양쿠키틀.jpg' },
   { id: 'WP30002', name: '쿠키틀 크리스마스', category: 'cookie-cutter', holes: '4P', code: '04512', priceVatIncluded: 11950, image: '/thumbnails/크리스마스쿠키틀.jpg' },

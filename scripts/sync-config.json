@@ -31,7 +31,7 @@
     "tools": "도구",
     "consumables": "소모품"
   },
-  "excludeCodes": [],
+  "excludeCodes": ["03259", "06131"],
   "excludeCategories": ["기타"],
   "minPrice": 1
 }

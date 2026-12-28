@@ -333,13 +333,6 @@
     "holeSize": "가로/세로5.5×2.2cm",
     "image": "/thumbnails/미니식빵틀8구.jpg"
   },
-  "06131": {
-    "order": 53,
-    "id": "WP48411",
-    "holes": "6구",
-    "holeSize": "7×5.5×2.8cm",
-    "image": "/thumbnails/도토리틀 6구.jpg"
-  },
   "06912": {
     "order": 54,
     "id": "WP48408",
@@ -673,11 +666,6 @@
     "id": "WP88011",
     "note": "쿠프나이프(일반) 케이스",
     "imageColor": "#CFD8DC"
-  },
-  "03259": {
-    "id": "WP03259",
-    "holes": "8구",
-    "image": "/thumbnails/휘낭시에틀8구.jpg"
   },
   "07003": {
     "id": "WP07003",
