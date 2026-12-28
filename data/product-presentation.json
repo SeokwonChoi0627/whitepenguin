@@ -537,7 +537,9 @@
     "order": 85,
     "id": "WP49200",
     "note": "안전봉투 발송",
-    "imageColor": "#ECEFF1"
+    "imageColor": "#ECEFF1",
+    "name": "브레드 나이프",
+    "size": "40.5×7cm"
   },
   "03290": {
     "order": 86,
@@ -676,5 +678,93 @@
     "name": "커버천 원형 S2",
     "size": "13×6cm",
     "image": "/thumbnails/반느통커버천.png"
+  },
+  "07084": {
+    "order": 76.5,
+    "image": "/thumbnails/반느통커버천.png"
+  },
+  "07085": {
+    "order": 77.5,
+    "image": "/thumbnails/반느통커버천.png"
+  },
+  "07083": {
+    "order": 81.5,
+    "image": "/thumbnails/반느통커버천.png"
+  },
+  "07068": {
+    "order": 92.1,
+    "image": "/thumbnails/베이킹면보.png",
+    "id": "WP50031",
+    "name": "베이킹 면보 천 (45 x 77cm)"
+  },
+  "07069": {
+    "order": 92.2,
+    "image": "/thumbnails/베이킹면보.png",
+    "id": "WP50032",
+    "name": "베이킹 면보 천 (89 x 66cm)"
+  },
+  "07108": {
+    "order": 76.3,
+    "id": "CV07108",
+    "image": "/thumbnails/반느통커버천.png"
+  },
+  "07109": {
+    "order": 90.1,
+    "id": "WP07109",
+    "holes": "2P",
+    "name": "반죽 성형 가이드통 원형",
+    "image": "/thumbnails/반죽성형가이드통2P.jpg"
+  },
+  "07110": {
+    "order": 90.2,
+    "id": "WP07110",
+    "holes": "8P",
+    "image": "/thumbnails/반죽두께가이드바8P.jpg"
+  },
+  "07111": {
+    "order": 68.1,
+    "id": "WP07111",
+    "holes": "7P",
+    "name": "타르트 커터 세트",
+    "image": "/thumbnails/타르트커터세트7P.jpg"
+  },
+  "07115": {
+    "order": 58.2,
+    "id": "WP07115",
+    "holes": "6구",
+    "image": "/thumbnails/나무모양틀6구.jpg",
+    "name": "나무모양틀 6구"
+  },
+  "07116": {
+    "order": 58.6,
+    "id": "WP07116",
+    "holes": "1구",
+    "image": "/thumbnails/미니타르트틀1구.jpg"
+  },
+  "07117": {
+    "order": 58.1,
+    "id": "WP07117",
+    "holes": "6구",
+    "image": "/thumbnails/집모양틀6구.jpg",
+    "name": "집모양틀 6구"
+  },
+  "07123": {
+    "order": 58.3,
+    "id": "WP07123",
+    "holes": "6구",
+    "image": "/thumbnails/도토리모양틀6구.jpg"
+  },
+  "07124": {
+    "order": 58.4,
+    "id": "WP07124",
+    "holes": "6구",
+    "image": "/thumbnails/아보카도모양틀6구.jpg"
+  },
+  "07125": {
+    "order": 58.5,
+    "id": "WP07125",
+    "holes": "1구",
+    "name": "미니풀먼식빵틀 1구",
+    "image": "/thumbnails/미니풀먼식빵틀1구.jpg"
   }
 }

@@ -1,13 +1,13 @@
 /**
  * 상품 동기화: 재고 상품총괄표 엑셀 → 홈페이지 lib/products.ts 자동 생성.
  *
- * 단일 원천 = 엑셀(상품명·코드·가격·사이즈·카테고리).
+ * 단일 원천 = 메인 엑셀 상품총괄표_v15_값.xlsx (상품명·코드·가격·사이즈·구수·카테고리).
  * 표시 전용 정보(이미지·구수·발송메모·표시명/사이즈 override)는 data/product-presentation.json.
  *
  * 실행: node scripts/sync-products.mjs            (생성)
  *       node scripts/sync-products.mjs --check    (생성 없이 변경점만 출력)
  */
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { createRequire } from 'node:module'
@@ -24,64 +24,87 @@ const presentation = JSON.parse(
   readFileSync(join(root, 'data/product-presentation.json'), 'utf-8'),
 )
 
-// ── 1) 최신 마스터 엑셀 찾기 (날짜가 파일명에 포함되므로 mtime 기준 최신) ──
-function findLatestMaster() {
-  const dir = cfg.masterDir
-  const cands = readdirSync(dir)
-    .filter(
-      (f) =>
-        f.startsWith(cfg.masterFilePrefix) &&
-        f.toLowerCase().endsWith('.xlsx') &&
-        !f.startsWith('~$'),
-    )
-    .map((f) => ({ f, m: statSync(join(dir, f)).mtimeMs }))
-    .sort((a, b) => b.m - a.m)
-  if (cands.length === 0) {
-    throw new Error(`마스터 엑셀을 찾을 수 없음: ${dir}/${cfg.masterFilePrefix}*.xlsx`)
-  }
-  return join(dir, cands[0].f)
+// ── 1) 메인 마스터 엑셀 경로 (sync-config.json 의 masterFile, 시험용으로 --master=경로) ──
+function resolveMaster() {
+  const override = process.argv.find((a) => a.startsWith('--master='))
+  const path = override ? override.slice('--master='.length) : cfg.masterFile
+  if (!existsSync(path)) throw new Error(`마스터 엑셀을 찾을 수 없음: ${path}`)
+  return path
 }
 
 // ── 2) 엑셀 파싱 → 상품 raw 목록 ──
+// 카테고리는 열이 아니라 "▸ 반느통" 같은 제목 줄로 구분된다.
+const SECTION_MARK = '▸'
+const text = (v) => (v == null ? '' : String(v).trim())
+const headerKey = (v) => text(v).replace(/\s+/g, '')
+
+function columnIndexes(headerRow) {
+  const headers = headerRow.map(headerKey)
+  return Object.fromEntries(
+    Object.entries(cfg.columns).map(([key, label]) => {
+      const index = headers.indexOf(headerKey(label))
+      if (index === -1) throw new Error(`엑셀에 열이 없음: ${label}`)
+      return [key, index]
+    }),
+  )
+}
+
+function parseRow(row, col, category) {
+  const rawSku = text(row[col.sku])
+  const price = Number(row[col.price] ?? 0)
+  return {
+    sku: /^\d+$/.test(rawSku) ? rawSku.padStart(5, '0') : rawSku,
+    name: text(row[col.name]),
+    category,
+    barcode: text(row[col.barcode]),
+    size: text(row[col.size]) || null,
+    holes: text(row[col.holes]) || undefined,
+    holeSize: text(row[col.holeSize]).replace(/\(깊이\)$/, '') || undefined,
+    price: Number.isFinite(price) ? Math.round(price) : 0,
+  }
+}
+
 function readMaster(path) {
-  const wb = XLSX.readFile(path)
-  const ws = wb.Sheets[cfg.sheetName]
+  const ws = XLSX.readFile(path).Sheets[cfg.sheetName]
   if (!ws) throw new Error(`시트 없음: ${cfg.sheetName}`)
-  const rows = XLSX.utils.sheet_to_json(ws, { range: cfg.headerRowIndex, defval: null })
-  const C = cfg.columns
-  return rows
-    .map((r) => {
-      let sku = r[C.sku]
-      if (sku == null) return null
-      sku = String(sku).trim()
-      if (/^\d+$/.test(sku) && sku.length < 5) sku = sku.padStart(5, '0')
-      const priceRaw = r[C.price]
-      const price =
-        priceRaw == null || priceRaw === '' ? 0 : Math.round(Number(priceRaw))
-      const sizeRaw = r[C.size]
-      return {
-        sku,
-        name: r[C.name] != null ? String(r[C.name]).trim() : '',
-        category: r[C.category] != null ? String(r[C.category]).trim() : '',
-        barcode: r[C.barcode] != null ? String(r[C.barcode]).trim() : '',
-        size:
-          sizeRaw != null && String(sizeRaw).trim() && String(sizeRaw).trim() !== 'nan'
-            ? String(sizeRaw).trim()
-            : null,
-        price,
-      }
-    })
-    .filter((x) => x && x.sku && x.name)
+  const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null })
+  const col = columnIndexes(rows[cfg.headerRowIndex])
+  const items = []
+  const skipped = []
+  let category = ''
+  for (const row of rows.slice(cfg.headerRowIndex + 1)) {
+    const name = text(row[col.name])
+    if (!name) continue
+    if (name.startsWith(SECTION_MARK)) {
+      category = name.slice(SECTION_MARK.length).trim()
+      continue
+    }
+    const item = parseRow(row, col, category)
+    if (item.sku) items.push(item)
+    else skipped.push(`상품코드 없음 → 제외: ${name}`)
+  }
+  return { items, skipped }
 }
 
 // ── 3) 마스터 + 표시정보 머지 → Product 목록 ──
+// 라벨 바코드(WP 숫자)가 상품 id 와 다를 때만 화면 표시용으로 따로 내보낸다.
+function labelBarcode(barcode, id) {
+  const compact = barcode.replace(/\s+/g, '')
+  return /^WP\d+$/.test(compact) && compact !== id ? compact : undefined
+}
+
+const normalizeSize = (v) => (v ? v.replace(/(?<=\d)\s*[xX]\s*(?=\d)/g, '×') : undefined)
+
 function buildProducts(master) {
   const warnings = []
   const products = []
   for (const m of master) {
     if (cfg.excludeCodes.includes(m.sku)) continue
     if (cfg.excludeCategories.includes(m.category)) continue
-    if (m.price < cfg.minPrice) continue
+    if (m.price < cfg.minPrice) {
+      warnings.push(`판매가 없음 → 제외: ${m.sku} ${m.name}`)
+      continue
+    }
     const slug = cfg.categoryMap[m.category]
     if (!slug) {
       warnings.push(`카테고리 매핑 없음 → 제외: ${m.sku} ${m.name} (${m.category})`)
@@ -95,16 +118,16 @@ function buildProducts(master) {
       pres.id ||
       (m.barcode ? 'WP' + m.barcode.replace(/\s+/g, '') : 'WP' + m.sku)
     // 사이즈 표기 정규화: 숫자 사이의 x/X → × (예: 8.5x7cm → 8.5×7cm)
-    let size = pres.size || m.size || null
-    if (size) size = size.replace(/(\d)\s*[xX]\s*(\d)/g, '$1×$2')
+    const size = normalizeSize(pres.size || m.size)
     const product = {
       id,
       name: pres.name || m.name,
       category: slug,
       size: size || undefined,
-      holes: pres.holes,
-      holeSize: pres.holeSize,
+      holes: pres.holes || m.holes,
+      holeSize: normalizeSize(pres.holeSize || m.holeSize),
       code: m.sku,
+      barcode: labelBarcode(m.barcode, id),
       note: pres.note,
       priceVatIncluded: m.price,
       imageColor: pres.image ? undefined : pres.imageColor || '#ECEFF1',
@@ -116,6 +139,10 @@ function buildProducts(master) {
     }
     products.push(product)
   }
+  const ids = products.map((p) => p.id)
+  products
+    .filter((p, i) => ids.indexOf(p.id) !== i)
+    .forEach((p) => warnings.push(`상품 ID 중복(바코드 확인): ${p.id} ${p.code} ${p.name}`))
   // 정렬: 카테고리 순서 → 기존 표시 순서(order) → 코드
   const catIdx = (c) => {
     const i = cfg.categoryOrder.indexOf(c)
@@ -135,10 +162,10 @@ function esc(s) {
   return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
 }
 function serialize(products) {
-  const order = ['id', 'name', 'category', 'size', 'holes', 'holeSize', 'code', 'note', 'priceVatIncluded', 'imageColor', 'image']
+  const order = ['id', 'name', 'category', 'size', 'holes', 'holeSize', 'code', 'barcode', 'note', 'priceVatIncluded', 'imageColor', 'image']
   const lines = []
   lines.push('// ⚠️ 이 파일은 자동 생성됩니다. 직접 수정하지 마세요.')
-  lines.push('// 원천: 재고 상품총괄표 엑셀(상품명·코드·가격·사이즈·카테고리)')
+  lines.push('// 원천: 메인 엑셀 상품총괄표_v15_값.xlsx(상품명·코드·가격·사이즈·구수·카테고리)')
   lines.push('//       + data/product-presentation.json(이미지·구수·발송메모·표시명 override)')
   lines.push('// 갱신: 프로젝트 루트에서  상품동기화.bat  더블클릭  (또는  node scripts/sync-products.mjs)')
   lines.push('')
@@ -199,9 +226,10 @@ function diffSummary(prev, products) {
 }
 
 // ── 실행 ──
-const masterPath = findLatestMaster()
-const master = readMaster(masterPath)
-const { products, warnings } = buildProducts(master)
+const masterPath = resolveMaster()
+const { items: master, skipped } = readMaster(masterPath)
+const { products, warnings: buildWarnings } = buildProducts(master)
+const warnings = [...skipped, ...buildWarnings]
 const prev = loadPrev()
 const { added, removed, priceChanged } = diffSummary(prev, products)
 
