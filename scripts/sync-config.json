@@ -1,13 +1,13 @@
 {
   "_설명": "엑셀(상품총괄표) → 홈페이지 상품목록 동기화 설정. 마스터 경로/카테고리 매핑/제외 규칙.",
-  "masterDir": "C:/AI/inventory_dashboard/data/master",
-  "masterFilePrefix": "상품총괄표",
+  "masterFile": "C:/개인폴더/4. 표기라벨모음_NEW/상품총괄표_v15_값.xlsx",
   "sheetName": "상품 총괄표",
   "headerRowIndex": 1,
   "columns": {
     "name": "상품명",
     "size": "사이즈",
-    "category": "카테고리",
+    "holes": "구멍 개수",
+    "holeSize": "구멍 크기",
     "barcode": "바코드 번호",
     "sku": "관리번호\n(상품코드)",
     "price": "판매가\n(VAT포함)"

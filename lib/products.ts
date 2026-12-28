@@ -1,5 +1,5 @@
 // ⚠️ 이 파일은 자동 생성됩니다. 직접 수정하지 마세요.
-// 원천: 재고 상품총괄표 엑셀(상품명·코드·가격·사이즈·카테고리)
+// 원천: 메인 엑셀 상품총괄표_v15_값.xlsx(상품명·코드·가격·사이즈·구수·카테고리)
 //       + data/product-presentation.json(이미지·구수·발송메모·표시명 override)
 // 갱신: 프로젝트 루트에서  상품동기화.bat  더블클릭  (또는  node scripts/sync-products.mjs)
 
@@ -55,18 +55,24 @@ export const PRODUCTS: Product[] = [
   { id: 'WP48402', name: '국화틀', category: 'baking-mold', size: '26.5×18.5cm', holes: '6구', holeSize: '가로/세로6.5×2.2cm', code: '03800', priceVatIncluded: 18950, image: '/thumbnails/국화틀.png' },
   { id: 'WP48403', name: '팬더&곰돌이틀', category: 'baking-mold', size: '26×17.5cm', holes: '6구', holeSize: '가로/세로5.5×2.8cm', code: '03799', priceVatIncluded: 11950, image: '/thumbnails/팬더 곰돌이틀.png' },
   { id: 'WP48405', name: '부채마들렌틀 12구', category: 'baking-mold', size: '25.5×23cm', holes: '12구', holeSize: '4.3×7.3×2cm', code: '04279', priceVatIncluded: 12950, image: '/thumbnails/부채마들렌틀12구.png' },
-  { id: 'WP48406', name: '미니타르트틀', category: 'baking-mold', size: '26.5×19.5cm', holes: '6구', holeSize: '가로/세로7×2.2cm', code: '04509', priceVatIncluded: 15950, image: '/thumbnails/미니타르트틀.png' },
+  { id: 'WP48406', name: '미니타르트틀 6구', category: 'baking-mold', size: '26.5×19.5cm', holes: '6구', holeSize: '가로/세로7×2.2cm', code: '04509', priceVatIncluded: 15950, image: '/thumbnails/미니타르트틀.png' },
   { id: 'WP48407', name: 'ABS 타르트 키트', category: 'baking-mold', size: '10.4×5cm', code: '04510', priceVatIncluded: 5950, image: '/thumbnails/미니타르트틀키트.png' },
   { id: 'WP48412', name: '버섯틀', category: 'baking-mold', size: '26.5×17.5cm', holes: '6구', holeSize: '가로/세로6.5×2.8cm', code: '06459', priceVatIncluded: 12000, image: '/thumbnails/버섯틀6구.png' },
-  { id: 'WP48414', name: '사각큐브식빵틀', category: 'baking-mold', size: '34×24cm', holes: '6구', holeSize: '가로/세로6.5×6.5cm', code: '06460', priceVatIncluded: 22000, image: '/thumbnails/사각식빵틀 6구.png' },
-  { id: 'WP48416', name: '휘낭시에틀 8구', category: 'baking-mold', size: '33×22cm', holes: '8구', holeSize: '8×4×2.3cm', code: '06742', priceVatIncluded: 13000, image: '/thumbnails/휘낭시에틀8구.png' },
+  { id: 'WP48414', name: '사각큐브식빵틀', category: 'baking-mold', size: '26×17.5cm', holes: '6구', holeSize: '가로/세로6.5×6.5cm', code: '06460', priceVatIncluded: 22000, image: '/thumbnails/사각식빵틀 6구.png' },
+  { id: 'WP48416', name: '휘낭시에틀 8구', category: 'baking-mold', size: '30×22cm', holes: '8구', holeSize: '8×4×2.3cm', code: '06742', priceVatIncluded: 13000, image: '/thumbnails/휘낭시에틀8구.png' },
   { id: 'WP48410', name: '식빵틀', category: 'baking-mold', size: '30×19.9cm', holes: '8구', holeSize: '가로/세로5.5×2.2cm', code: '06130', priceVatIncluded: 15000, image: '/thumbnails/미니식빵틀8구.png' },
   { id: 'WP48411', name: '도토리빵틀', category: 'baking-mold', size: '26.5×17.5cm', holes: '6구', holeSize: '7×5.5×2.8cm', code: '06131', priceVatIncluded: 12950, image: '/thumbnails/도토리틀 6구.png' },
   { id: 'WP48408', name: '초미니타르트틀', category: 'baking-mold', size: '26.5×18.5cm', holes: '12구', holeSize: '가로/세로4×1.8cm', code: '06912', priceVatIncluded: 16950, image: '/thumbnails/초미니타르트틀_1.png' },
   { id: 'WP48409', name: '초미니타르트 키트', category: 'baking-mold', size: '10×4.5cm', holes: '3P', code: '06913', priceVatIncluded: 5950, image: '/thumbnails/초미니타르트틀_2.png' },
   { id: 'WP48473', name: '레몬틀', category: 'baking-mold', size: '26.5×19.5cm', holes: '6구', holeSize: '6.1×3cm', code: '03263', priceVatIncluded: 10950, image: '/thumbnails/레몬틀.png' },
   { id: 'WP48417', name: '미니조각케잌틀', category: 'baking-mold', size: '26×17.5cm', holes: '10구', code: '07002', priceVatIncluded: 13950, imageColor: '#FFB7C5' },
-  { id: 'WP07013', name: '밤 모양틀 6구', category: 'baking-mold', size: '30×20cm', holes: '6구', code: '07013', priceVatIncluded: 12950, imageColor: '#EFEBE9' },
+  { id: 'WP07013', name: '밤 모양틀 6구', category: 'baking-mold', size: '30×20cm', holes: '6구', holeSize: '6.5×6.5cm', code: '07013', priceVatIncluded: 12950, imageColor: '#EFEBE9' },
+  { id: 'WP07117', name: '집모양틀 6구', category: 'baking-mold', size: '30×20cm', holes: '6구', holeSize: '7.8×6.9×1.9cm', code: '07117', priceVatIncluded: 12950, image: '/thumbnails/집모양틀6구.jpg' },
+  { id: 'WP07115', name: '나무모양틀 6구', category: 'baking-mold', size: '26×17.7cm', holes: '6구', holeSize: '6.5×6×2cm', code: '07115', priceVatIncluded: 12950, image: '/thumbnails/나무모양틀6구.jpg' },
+  { id: 'WP07123', name: '도토리모양틀 6구', category: 'baking-mold', size: '26.6×18cm', holes: '6구', holeSize: '6.4×5cm', code: '07123', priceVatIncluded: 12950, image: '/thumbnails/도토리모양틀6구.jpg' },
+  { id: 'WP07124', name: '아보카도모양틀 6구', category: 'baking-mold', size: '26.6×18cm', holes: '6구', holeSize: '5×4cm', code: '07124', priceVatIncluded: 12950, image: '/thumbnails/아보카도모양틀6구.jpg' },
+  { id: 'WP07125', name: '미니풀먼식빵틀 1구', category: 'baking-mold', size: '10×10.5×11.5cm', holes: '1구', code: '07125', priceVatIncluded: 9800, image: '/thumbnails/미니풀먼식빵틀1구.jpg' },
+  { id: 'WP07116', name: '미니타르트틀 1구', category: 'baking-mold', size: '원형 10cm', holes: '1구', holeSize: '10×4cm', code: '07116', priceVatIncluded: 4950, image: '/thumbnails/미니타르트틀1구.jpg' },
   { id: 'WP03259', name: '깊은휘낭시에틀8구', category: 'baking-mold', holes: '8구', code: '03259', priceVatIncluded: 9950, image: '/thumbnails/휘낭시에틀8구.png' },
   // ── 쿠키틀 ──
   { id: 'WP30001', name: '쿠키틀 동물모양', category: 'cookie-cutter', holes: '4P', code: '04511', priceVatIncluded: 11950, image: '/thumbnails/동물모양쿠키틀.png' },
@@ -79,6 +85,9 @@ export const PRODUCTS: Product[] = [
   { id: 'WP30008', name: '쿠키틀 동물인형', category: 'cookie-cutter', holes: '4P', code: '06127', priceVatIncluded: 11950, image: '/thumbnails/동물인형쿠키틀.png' },
   { id: 'WP30009', name: '쿠키틀 스누피', category: 'cookie-cutter', holes: '3P', code: '06128', priceVatIncluded: 11950, image: '/thumbnails/스누피쿠키틀.png' },
   { id: 'WP30010', name: '쿠키틀 컵케잌고양이', category: 'cookie-cutter', holes: '2P', code: '06129', priceVatIncluded: 9950, image: '/thumbnails/컵케잌고양이쿠키틀.png' },
+  { id: 'WP07111', name: '타르트 커터 세트', category: 'cookie-cutter', holes: '7P', code: '07111', priceVatIncluded: 7950, image: '/thumbnails/타르트커터세트7P.jpg' },
+  { id: 'WP07109', name: '반죽 성형 가이드통 원형', category: 'cookie-cutter', holes: '2P', code: '07109', priceVatIncluded: 6950, image: '/thumbnails/반죽성형가이드통2P.jpg' },
+  { id: 'WP07110', name: '반죽 두께 가이드바', category: 'cookie-cutter', holes: '8P', code: '07110', priceVatIncluded: 13950, image: '/thumbnails/반죽두께가이드바8P.jpg' },
   // ── 푸딩틀 ──
   { id: 'WP03596', name: '고양이 실리콘 푸딩틀', category: 'pudding-mold', size: '8.5×7.5cm', code: '03709', priceVatIncluded: 10950, image: '/thumbnails/고양이푸딩틀.png' },
   { id: 'WP03597', name: '토끼 실리콘 푸딩틀', category: 'pudding-mold', size: '9.5×5.6cm', code: '03710', priceVatIncluded: 10950, imageColor: '#FCE4EC' },
@@ -89,6 +98,7 @@ export const PRODUCTS: Product[] = [
   { id: 'CV06265', name: '커버천 바게트형 S1', category: 'cover-cloth', size: '15×8×5cm', code: '06265', priceVatIncluded: 2000, image: '/thumbnails/반느통커버천.png' },
   { id: 'CV03610', name: '커버천 바게트형 S2', category: 'cover-cloth', size: '21×15×8cm', code: '03610', priceVatIncluded: 3000, image: '/thumbnails/반느통커버천.png' },
   { id: 'CV03611', name: '커버천 바게트형 M1', category: 'cover-cloth', size: '25×15×8cm', code: '03611', priceVatIncluded: 3500, image: '/thumbnails/반느통커버천.png' },
+  { id: 'CV07108', name: '커버천 바게트형 M2', category: 'cover-cloth', size: '28×14×7cm', code: '07108', priceVatIncluded: 3500, image: '/thumbnails/반느통커버천.png' },
   { id: 'WP07084', name: '커버천 바게트형 L1', category: 'cover-cloth', size: '30×14×7cm', code: '07084', priceVatIncluded: 4000, image: '/thumbnails/반느통커버천.png' },
   { id: 'CV06747', name: '커버천 바게트형 L2', category: 'cover-cloth', size: '35×14×7cm', code: '06747', priceVatIncluded: 4000, image: '/thumbnails/반느통커버천.png' },
   { id: 'WP07085', name: '커버천 바게트형 LL2', category: 'cover-cloth', size: '43×9×5cm', code: '07085', priceVatIncluded: 3500, image: '/thumbnails/반느통커버천.png' },
@@ -109,7 +119,7 @@ export const PRODUCTS: Product[] = [
   { id: 'WP50001', name: '막대반죽기', category: 'tools', code: '03695', priceVatIncluded: 8950, image: '/thumbnails/막대반죽기.png' },
   { id: 'WP50020', name: '반원스크래퍼 (눈금)', category: 'tools', code: '03694', priceVatIncluded: 4950, image: '/thumbnails/반원스크래퍼.png' },
   { id: 'WP03594', name: '오븐용장갑', category: 'tools', code: '03595', priceVatIncluded: 9950, image: '/thumbnails/주방장갑.png' },
-  { id: 'WP50030', name: '베이킹 면보', category: 'tools', code: '04513', priceVatIncluded: 4950, image: '/thumbnails/베이킹면보.png' },
+  { id: 'WP50030', name: '베이킹 면보', category: 'tools', size: '36×45cm', code: '04513', priceVatIncluded: 4950, image: '/thumbnails/베이킹면보.png' },
   { id: 'WP50031', name: '베이킹 면보 천 (45 x 77cm)', category: 'tools', size: '45×77cm', code: '07068', priceVatIncluded: 5950, image: '/thumbnails/베이킹면보.png' },
   { id: 'WP50032', name: '베이킹 면보 천 (89 x 66cm)', category: 'tools', size: '89×66cm', code: '07069', priceVatIncluded: 6950, image: '/thumbnails/베이킹면보.png' },
   { id: 'WP48478', name: '1번 전복솔 코팅 굵은모', category: 'tools', code: '03283', note: '안전봉투 발송', priceVatIncluded: 4950, image: '/thumbnails/1번전복솔.png' },
