@@ -112,7 +112,7 @@ export default function ProductDetailClient({ product, category, images, descrip
                     <div>
                       <p className="text-gray-400 text-xs">관리번호</p>
                       <p className="text-[#333333] font-medium">
-                        {product.id} · {product.code}
+                        {product.barcode ?? product.id} · {product.code}
                       </p>
                     </div>
                   </div>

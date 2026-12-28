@@ -87,6 +87,12 @@ function readMaster(path) {
 }
 
 // ── 3) 마스터 + 표시정보 머지 → Product 목록 ──
+// 라벨 바코드(WP 숫자)가 상품 id 와 다를 때만 화면 표시용으로 따로 내보낸다.
+function labelBarcode(barcode, id) {
+  const compact = barcode.replace(/\s+/g, '')
+  return /^WP\d+$/.test(compact) && compact !== id ? compact : undefined
+}
+
 const normalizeSize = (v) => (v ? v.replace(/(?<=\d)\s*[xX]\s*(?=\d)/g, '×') : undefined)
 
 function buildProducts(master) {
@@ -121,6 +127,7 @@ function buildProducts(master) {
       holes: pres.holes || m.holes,
       holeSize: normalizeSize(pres.holeSize || m.holeSize),
       code: m.sku,
+      barcode: labelBarcode(m.barcode, id),
       note: pres.note,
       priceVatIncluded: m.price,
       imageColor: pres.image ? undefined : pres.imageColor || '#ECEFF1',
@@ -155,7 +162,7 @@ function esc(s) {
   return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
 }
 function serialize(products) {
-  const order = ['id', 'name', 'category', 'size', 'holes', 'holeSize', 'code', 'note', 'priceVatIncluded', 'imageColor', 'image']
+  const order = ['id', 'name', 'category', 'size', 'holes', 'holeSize', 'code', 'barcode', 'note', 'priceVatIncluded', 'imageColor', 'image']
   const lines = []
   lines.push('// ⚠️ 이 파일은 자동 생성됩니다. 직접 수정하지 마세요.')
   lines.push('// 원천: 메인 엑셀 상품총괄표_v15_값.xlsx(상품명·코드·가격·사이즈·구수·카테고리)')

@@ -6,6 +6,7 @@ export interface Product {
   holes?: string
   holeSize?: string
   code: string
+  barcode?: string    // 라벨 바코드. id 와 다를 때만 존재 (id 는 DB·URL 키라 바꾸지 않음)
   note?: string
   priceVatIncluded: number
   imageColor?: string // placeholder color for product card
